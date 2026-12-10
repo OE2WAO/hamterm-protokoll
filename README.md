@@ -20,4 +20,4 @@ Inhalte verbirgt allein die Notfall-Verschlüsselung. Sie ist in hamterm getrenn
 
 Pfadangaben in `hamterm.md` (`crates/hamterm-app/…`) beziehen sich auf das Repository von hamterm; die Referenzdateien sind Auszüge daraus (Rust, nicht eigenständig übersetzbar). Für eine eigene Umsetzung genügen `hamterm.md` und das Wörterbuch.
 
-Stand: hamterm 0.6.1. Entwickelt von OE2WAO Mike. Lizenz: GPL-3.0 (siehe `LICENSE`).
+Stand: hamterm 0.8.4. Entwickelt von OE2WAO Mike. Lizenz: GPL-3.0 (siehe `LICENSE`).

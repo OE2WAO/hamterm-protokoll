@@ -260,7 +260,7 @@ Gilt nur bei vereinbarter Version ≥ 3 (Abschnitt 5). Mit einer Gegenstelle auf
 ### 9.1 Rufzeichen, Stationsschlüssel, Fingerabdruck, Prüfcode
 
 - **Rufzeichen** in HELLO und Signaturen: ohne SSID, Großbuchstaben, nur `A–Z 0–9`, 1..6 Zeichen (AX.25-Adressfeld). `OE2WAO-8` → `OE2WAO`.
-  - **gemeldetes Rufzeichen** = das eigene (`settings::Station.call`), von der Station selbst im HELLO angegeben und signiert;
+  - **gemeldetes Rufzeichen** = das eigene Rufzeichen der Verbindung (bei mehreren eigenen Rufzeichen das, mit dem diese Verbindung läuft, seit 0.8.0), von der Station selbst im HELLO angegeben und mit dem Stationsschlüssel dieses Rufzeichens signiert;
   - **gesehenes Rufzeichen** = wie die eigene Seite die Gegenstelle auf der Verbindung sieht: die Gegenadresse des Links bzw. nach einer Weiterverbindung über einen Knoten das gemeldete Ziel (`*** connected to …`), jeweils ohne SSID. Über Knoten kann das ein anderes Rufzeichen sein (Knoten- oder Ausweichrufzeichen).
   - Vertrauen, Anzeige und Prüfcode beziehen sich immer auf das **signierte gemeldete** Rufzeichen der Gegenstelle.
 - **Stationsschlüssel:** ein Ed25519-Schlüsselpaar je eigenem Rufzeichen ohne SSID. Öffentlicher Schlüssel = `id` (32 Byte).
@@ -450,11 +450,10 @@ C ‖ T16   = ChaCha20-Poly1305(K, Nonce = 00 00 00 00 ‖ Zähler (u64), AAD = 
 
 ### 9.11 Verschlüsselte Mail
 
-Text der Mail (7 Bit bis auf die deutsche Kopfzeile):
+Text der Mail (7 Bit):
 
 ```
-Verschlüsselte hamterm-Nachricht von <CALL>, lesbar mit hamterm
-Encrypted hamterm message from <CALL>, readable with hamterm
+Secure hamterm message from <CALL>, readable with hamterm
 
 -----BEGIN HAMTERM-----
 <base32, RFC 4648, Großbuchstaben, ohne =, Zeilen à 64 Zeichen>
@@ -498,7 +497,7 @@ Offset  Länge  Inhalt
 
 Umsetzung (`crates/hamterm-app/src/mail/crypt.rs` Format, `mail/secure.rs` Schlüssel und Vertrauen; Entscheidungen von Claude):
 
-- **Box-Betreff:** Gesendet wird immer `Verschluesselt (hamterm)` (7 Bit); der echte Betreff steht nur verschlüsselt im Inhalt und lokal im Postausgang/Gesendet. Die Box darf den Betreff ändern.
+- **Box-Betreff:** Gesendet wird `Secure Message <ID>` (7 Bit), `<ID>` = die ersten 4 Byte von SHA-256 über die Umschlag-Bytes als Hex, `XXXX-XXXX` (z. B. `Secure Message 7F3A-91C2`). Der echte Betreff steht nur verschlüsselt im Inhalt und lokal im Postausgang/Gesendet. Die Box darf den Betreff ändern. Bis hamterm 0.6.3 lauteten Betreff `Verschluesselt (hamterm)` und Kopfzeile `Verschlüsselte hamterm-Nachricht von <CALL>, lesbar mit hamterm` / `Encrypted hamterm message from <CALL>, readable with hamterm`; Leser erkennen beide Fassungen.
 - **Postausgang/Gesendet:** Die fertige Mail (Kopfzeilen und Rüstung) liegt im Zeichensatz der Box als Rohtext (`raw_body`) und wird unverändert gesendet, auch bei „Trotzdem senden“; sie ist nicht bearbeitbar (sonst müsste sie neu verschlüsselt werden). Lokal steht daneben der eigene Klartext (Spalte `body`), weil der Absender eine Mail an eine Person nicht mehr öffnen kann.
 - **Empfangen:** `body` bleibt die Rohfassung; der Leser entschlüsselt bei jedem Öffnen neu (der Klartext wird nicht gespeichert; Suche findet deshalb nur den Box-Betreff). Merker `encrypted` je Mail (Rüstung im Text bzw. verschlüsselter Postausgang).
 - **Person oder Rubrik:** Empfänger, deren Adressteil vor `@` ein Rufzeichen nach 9.1 mit Buchstabe und Ziffer ist, gelten als Person (Stationsschlüssel), sonst als Rubrik (nur mit Gruppenschlüssel). Mit Gruppenschlüssel lässt sich an jede Adresse senden; die Oberfläche bietet ihn für Rubriken an.
