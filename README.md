@@ -8,6 +8,12 @@ Gepackter Chat (Verfahren **hzc1**) verwendet ein festes, für alle Stationen gl
 
 Inhalte verbirgt allein die Notfall-Verschlüsselung. Sie ist in hamterm getrennt freizuschalten (mit Rechtshinweis) und hier ebenfalls vollständig beschrieben.
 
+## Wozu Notfall-Verschlüsselung?
+
+Im Amateurfunk dürfen Aussendungen grundsätzlich nicht verschlüsselt werden; daran ändert hamterm nichts. Im Not- und Katastrophenfall kann es aber nötig sein, Patientendaten, Personenlisten oder Lagemeldungen mit personenbezogenen Angaben zu übermitteln. Dann kann der Datenschutz verlangen, dass diese Inhalte nicht für jeden lesbar sind. Für genau diesen Fall gibt es die Notfall-Verschlüsselung (in hamterm „Inhaltsschutz“): ab Werk aus, erst nach Bestätigung eines Rechtshinweises freigeschaltet und hier offen beschrieben. Ob und wann sie zulässig ist, regeln die Bestimmungen des jeweiligen Landes; die Verantwortung liegt bei der sendenden Station.
+
+*English:* In amateur radio, transmissions must generally not be encrypted; hamterm does not change that. In an emergency or disaster, however, patient data, lists of persons or situation reports with personal details may have to be transmitted, and data protection can then require that these contents are not readable by everyone. Emergency encryption (in hamterm "content protection") exists for exactly this case: off by default, only enabled after a legal notice has been confirmed, and described openly here. Whether and when it is permitted is governed by the rules of each country; the responsibility lies with the transmitting station.
+
 ## Inhalt
 
 | Datei | Inhalt |
